@@ -63,6 +63,8 @@ The engineer runs the sessions by hand on one server. You run everything around 
 
 Volunteers use a coding assistant that we pay for. Anthropic's published terms restrict paying for other people's use of its own command-line coding tool, so we do not plan to use that tool as our assistant unless Anthropic agrees in writing. Its toolkit for building our own assistant (the Agent SDK) looks allowed for products like ours, but the published pages do not address our exact case. We want both answers in writing.
 
+*Update 2026-12-01:* the engineer's platform (the `fresh-start` branch) now uses an open-source assistant, OpenCode, behind our own gateway. Question 1 matters less, but send all four: question 3 applies if the model is Claude, and question 4 applies whatever the model.
+
 Before you send it, read the section called "High-risk Areas" in Anthropic's Usage Policy (anthropic.com/legal/aup). We understand it lists employment uses such as screening candidates, and sets extra requirements for them. Check that yourself, and change question 4 if the policy says something different. Show the final text to the engineer, then send it through Anthropic's sales contact page. Keep the reply in writing and tell the engineer when it arrives.
 
 Draft:
@@ -114,13 +116,15 @@ Write in plain language, one page each if you can. Use any tool you like, such a
 
 **Consent form and data note.** They can be one document. The consent must say:
 
-- What is recorded: the terminal, the conversation with the assistant, the code (with a snapshot every 10 minutes), the engineer's notes from the walkthrough call (the call itself is not recorded), the survey answers and an experience band.
+- What is recorded: the terminal\*, the conversation with the assistant, the code (with a snapshot every 10 minutes\*), which file is open and when, saves and typed-line counts, the engineer's notes from the walkthrough call (the call itself is not recorded), the survey answers and an experience band.
 - Why: to test a grading method. It is not a hiring decision.
 - Who sees it: the two founders, and reviewers who receive it without the volunteer's name.
 - That their prompts and code are sent to an AI model provider outside India.
 - How long it is kept: raw session data is deleted 90 days after the Gate 1a report, unless the volunteer agrees to longer. Reviewers delete their packets once they have sent their forms.
 - How to withdraw: at any time, and their session data is then deleted.
 - For the sessions where a volunteer uses their own Claude login: that the login stays under their control and is deleted from our server at the end.
+
+\* Not built yet (see [fresh-start-gaps.md](fresh-start-gaps.md)). Ask the engineer before the draft goes to the lawyer: whatever the consent says must match what the platform really records. Also ask which AI provider the assistant uses; the form must name it.
 - A request not to share the exercise with anyone.
 
 Settle with the engineer how people sign. An e-signature tool or a reply saying "I agree" are the usual choices, and the lawyer should say which is enough.
@@ -142,7 +146,7 @@ We need about 12 sessions in total, and no fewer than 8. Some people can do two 
 
 - **Who:** working software engineers with a spread of experience, so we can see how results relate to it. They should read Python comfortably, be at home in a terminal, and be able to send an SSH public key (a small text file; the engineer will send a one-page how-to).
 - **What you ask of each person:** 90 minutes without interruption for the session, about 15 minutes for a call within 48 hours afterwards, about 5 minutes for the survey, a signed consent form, and not sharing the exercise.
-- **Own login:** find up to 3 volunteers who already have their own Claude account and are happy to sign in with it for their session. Those sessions are labelled and kept apart in the results.
+- **Own login:** find up to 3 volunteers who already have their own Claude account and are happy to sign in with it for their session. Those sessions are labelled and kept apart in the results. The platform does not support this yet; confirm with the engineer before you ask anyone.
 - **Record in your private sheet** for each person: their code (C-01, C-02), experience band, the date consent was signed, the date their key arrived, and their session and call dates. The bands are not fixed. A starting suggestion is under 3 years, 3 to 7 years, and over 7 years. Agree them with the engineer.
 - **Dates:** sessions cannot start until the engineer says the first exercise has passed its checks. Tell volunteers dates are provisional until then, and confirm each session two days ahead.
 
@@ -178,4 +182,5 @@ You do not need GitHub or the command line. Send documents to the engineer, who 
 
 - Setting up the server and testing the scoring tools.
 - Choosing and testing the coding assistant.
+- Closing the gaps between the session platform and this pilot: [fresh-start-gaps.md](fresh-start-gaps.md). Volunteers will most likely connect through an SSH tunnel, which is why we ask for their public key.
 - Building the first exercise from your shortlist. The first session cannot happen until that exercise has passed its checks, and the engineer will tell you when it has.

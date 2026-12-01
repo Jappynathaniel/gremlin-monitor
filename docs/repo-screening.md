@@ -24,7 +24,7 @@ Nice to have, not required: the maintainer still answers issues, because candida
 1. Clone at one commit and record it. Hash the LICENSE file. Count the lines: `git ls-files '*.py' | xargs wc -l`. [spec 01 `package.yaml`]
 2. The test suite passes at that commit on a clean machine, in under 2 minutes, three times in a row. Then it passes in a container with the network off. [V2]
 3. Every dependency can be pinned with `==`, installs as a wheel without compiling, and has a permissive licence. The wheels fit in the dependency cache. [spec 01 rules 10 and 11]
-4. It runs on Python 3.12.
+4. It runs on Python 3.12 or newer (the editor has 3.14).
 5. Count the places where the documentation states a rule that the code enforces. About 15 or more means there is room for 6 to 10 flaws, with about 3 contradictions. [spec 02]
 6. At least 3 modules with clear separate jobs, so there is a feature to add and an architecture to explain. [spec 01 `session.tasks`]
 7. Nothing in the repo holds a secret, a person's data or a call home.
@@ -39,4 +39,4 @@ Nice to have, not required: the maintainer still answers issues, because candida
 
 ## What happens next
 
-The engineer picks 3. Claude proposes each flaw and its hidden test, one at a time, and the engineer approves or rejects each one. [D11] Log the time spent as stage `other` in `validation/hours.csv`. The name and URL of the repo go only in `package.yaml`. Nothing a candidate sees may mention them. [spec 01 rule 6]
+The engineer picks 3. Claude proposes each flaw and its hidden test, one at a time, and the engineer approves or rejects each one. [D11] Log the time spent as stage `other` in `validation/hours.csv`. The name and URL of the repo go only in `package.yaml` (on `fresh-start`, the project's entry in `interviewer/catalog.json`). Nothing a candidate sees may mention them. [spec 01 rule 6]
